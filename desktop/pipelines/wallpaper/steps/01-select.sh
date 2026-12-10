@@ -1,25 +1,16 @@
 #!/usr/bin/env bash
 
-WALL_DIR="$HOME/Images/w"
-
-mapfile -t WALLS < <(
-find "$WALL_DIR" -type f \
-\( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \)
-)
-
-[[ ${#WALLS[@]} -gt 0 ]] || {
-    echo "No wallpapers found."
-    exit 1
-}
-
-LAST="$(pipeline::get wallpaper)"
-
-while :; do
-
-    WALL="${WALLS[RANDOM % ${#WALLS[@]}]}"
-
-    [[ "$WALL" != "$LAST" || ${#WALLS[@]} -eq 1 ]] && break
-
-done
+if [[ -n "${WALLPAPER_CHOICE:-}" ]]; then
+    WALL="$WALLPAPER_CHOICE"
+    [[ -f "$WALL" ]] || { log::error "No such file: $WALL"; exit 1; }
+else
+    mapfile -t WALLS < <(wallpaper::list)
+    [[ ${#WALLS[@]} -gt 0 ]] || { log::error "No wallpapers in $WALLPAPER_DIR"; exit 1; }
+    LAST="$(cat "$STATE_FILE" 2>/dev/null || true)"
+    while :; do
+        WALL="${WALLS[RANDOM % ${#WALLS[@]}]}"
+        [[ "$WALL" != "$LAST" || ${#WALLS[@]} -eq 1 ]] && break
+    done
+fi
 
 pipeline::set wallpaper "$WALL"

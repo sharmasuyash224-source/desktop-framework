@@ -1,23 +1,21 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
-
 WALL="$(pipeline::get wallpaper)"
-
 CONF="$HOME/.config/hypr/hyprpaper.conf"
+MONITORS="$MONITOR"
 
-cat > "$CONF" <<EOF
-ipc = true
+if [[ -z "$MONITORS" ]]; then
+    MONITORS="$(hyprctl monitors -j 2>/dev/null | jq -r '.[].name' || true)"
+fi
 
-wallpaper {
-    monitor = eDP-1
-    path = $WALL
-    fit_mode = cover
-}
-EOF
+mkdir -p "$(dirname "$CONF")"
+{
+    echo "ipc = true"
+    while IFS= read -r name; do
+        printf '\nwallpaper {\n    monitor = %s\n    path = %s\n    fit_mode = cover\n}\n' "$name" "$WALL"
+    done <<< "$MONITORS"
+} > "$CONF"
 
-pkill hyprpaper 2>/dev/null || true
-
+pkill -x hyprpaper 2>/dev/null || true
 hyprpaper -c "$CONF" >/dev/null 2>&1 &
-
 sleep 0.5

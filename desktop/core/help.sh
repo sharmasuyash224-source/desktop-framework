@@ -19,8 +19,8 @@ desktop::help() {
 
             source "$manifest"
 
-            [[ "$COMMAND_CATEGORY" != "$category" ]] && continue
-            [[ "$COMMAND_ENABLED" != true ]] && continue
+            [[ "${COMMAND_CATEGORY:-framework}" != "$category" ]] && continue
+            [[ "${COMMAND_ENABLED:-true}" != true ]] && continue
 
             if ! $printed
             then
@@ -33,6 +33,6 @@ desktop::help() {
                 "$COMMAND_DESCRIPTION"
         done
 
-        $printed && echo
+        if $printed; then echo; fi
     done
 }

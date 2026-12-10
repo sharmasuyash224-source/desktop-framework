@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+source "$HOME/.config/waybar/scripts/lib.sh"
+
 get_icon() {
     case "$1" in
         spotify*) echo "" ;;
@@ -40,8 +42,8 @@ text="$icon  $state  $title"
 
 tooltip="$title"
 
-[[ -n "$artist" ]] && tooltip+="\nArtist : $artist"
-[[ -n "$album" ]] && tooltip+="\nAlbum : $album"
-tooltip+="\nPlayer : $player"
+[[ -n "$artist" ]] && tooltip+=$'\n'"Artist : $artist"
+[[ -n "$album" ]] && tooltip+=$'\n'"Album : $album"
+tooltip+=$'\n'"Player : $player"
 
-printf '{"text":"%s","tooltip":"%s"}\n' "$text" "$tooltip"
+json "$text" "$tooltip"

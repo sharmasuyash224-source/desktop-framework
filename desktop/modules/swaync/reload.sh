@@ -3,13 +3,9 @@
 source "$HOME/.config/desktop/core/framework.sh"
 
 if pgrep -x swaync >/dev/null; then
-
-    pkill -USR2 swaync 2>/dev/null || true
-
+    swaync-client --reload-config >/dev/null
+    swaync-client --reload-css >/dev/null
     log::success "SwayNC reloaded."
-
 else
-
     log::warn "SwayNC is not running."
-
 fi

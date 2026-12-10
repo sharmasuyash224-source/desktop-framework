@@ -2,27 +2,13 @@
 
 source "$HOME/.config/desktop/core/framework.sh"
 
-echo
-echo "========== Desktop Doctor =========="
-echo
-
-echo "Framework"
-
-desktop::require_directory "$HOME/.config/desktop"
-desktop::require_directory "$HOME/.config/desktop/modules"
-desktop::require_directory "$HOME/.config/desktop/pipelines"
-
-echo
-echo "Modules"
+FAILED=0
 
 for module in $(desktop::list_modules); do
-
-    echo
-    echo "[$module]"
-
-    desktop::module_doctor "$module" || true
-
+    log::step "$module"
+    desktop::module_doctor "$module" || FAILED=1
 done
 
 echo
-log::success "Desktop Doctor completed."
+if (( FAILED )); then log::error "Doctor found problems."; exit 1; fi
+log::success "All modules healthy."

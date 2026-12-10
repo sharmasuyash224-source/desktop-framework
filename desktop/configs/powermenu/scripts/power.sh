@@ -21,9 +21,11 @@ case "$chosen" in
         systemctl suspend
         ;;
     "  Lock")
-        hyprlock
+        "$HOME/.config/desktop/modules/hyprlock/lock.sh"
         ;;
     "  Logout")
-        hyprctl dispatch exit
+        # Lua configs (Hyprland 0.55+) and older .conf setups use different syntax
+        reply="$(hyprctl dispatch 'hl.dsp.exit()' 2>&1)"
+        [[ "$reply" == ok* ]] || hyprctl dispatch exit
         ;;
 esac

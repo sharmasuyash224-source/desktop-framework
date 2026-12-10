@@ -10,8 +10,6 @@ source "$DESKTOP_ROOT/core/logger.sh"
 
 source "$DESKTOP_ROOT/core/utils.sh"
 
-source "$DESKTOP_ROOT/core/registry.sh"
-
 source "$DESKTOP_ROOT/core/pipeline.sh"
 
 source "$DESKTOP_ROOT/core/context.sh"

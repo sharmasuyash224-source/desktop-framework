@@ -6,7 +6,7 @@ log::info "Reloading Waybar..."
 
 if desktop::process_running waybar; then
 
-    killall -SIGUSR2 waybar
+    pkill -USR2 -x waybar
 
     log::success "Waybar reloaded."
 

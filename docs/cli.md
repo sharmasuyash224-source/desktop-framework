@@ -40,7 +40,7 @@ desktop session status
 ## Theme
 
 ```bash
-desktop theme generate
+desktop theme
 ```
 
 ## Backup
@@ -61,3 +61,12 @@ desktop update
 desktop lock
 ```
 
+
+## Added in v2
+
+```bash
+desktop wallpaper pick
+desktop wallpaper set <file>
+desktop module start|stop <module>
+desktop update [--system]
+```

@@ -37,3 +37,11 @@ desktop::require_directory() {
         exit 1
     fi
 }
+
+wallpaper::list() {
+    find -L "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) 2>/dev/null | sort
+}
+
+theme::apply() {
+    wallust -d "$CONFIG_DIR/wallust" run "$1"
+}

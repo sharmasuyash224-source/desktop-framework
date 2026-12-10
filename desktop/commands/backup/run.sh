@@ -1,28 +1,15 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
-
 source "$HOME/.config/desktop/core/framework.sh"
 
-STAMP=$(date +%Y%m%d-%H%M%S)
-
 BACKUP_DIR="$HOME/DesktopBackups"
-BACKUP_FILE="$BACKUP_DIR/desktop-$STAMP.tar.gz"
-
+BACKUP_FILE="$BACKUP_DIR/desktop-$(date +%Y%m%d-%H%M%S).tar.gz"
 mkdir -p "$BACKUP_DIR"
 
-log::step "Creating Desktop Framework backup..."
+SOURCES=(-C "$CONFIG_DIR" .)
+if [[ -d "$HOME/.config/desktop-framework" ]]; then
+    SOURCES+=(-C "$HOME/.config" desktop-framework)
+fi
 
-tar -czf "$BACKUP_FILE" \
-    "$CONFIG_DIR" \
-    "$WAYBAR_DIR" \
-    "$HYPRLOCK_DIR" \
-    "$ROFI_DIR" \
-    "$SWAYNC_DIR" \
-    "$POWERMENU_DIR"
-
-log::success "Backup created successfully."
-
-echo
-echo "Archive:"
-echo "  $BACKUP_FILE"
+tar -czf "$BACKUP_FILE" "${SOURCES[@]}"
+log::success "Backup created: $BACKUP_FILE"

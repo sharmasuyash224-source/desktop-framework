@@ -78,7 +78,7 @@ desktop::module_run() {
         return 1
     }
 
-    exec "$script"
+    "$script"
 }
 
 desktop::module_reload() {
@@ -91,10 +91,6 @@ desktop::module_status() {
 
 desktop::module_doctor() {
     desktop::module_run "$1" doctor
-}
-
-desktop::module_theme() {
-    desktop::module_run "$1" theme
 }
 
 desktop::module_run_hooks() {
@@ -128,7 +124,7 @@ desktop::module_reload_all() {
 
         [[ "${MODULE_RELOADABLE:-false}" == true ]] || continue
 
-        desktop::module_reload "$module"
+        desktop::module_reload "$module" || log::warn "Could not reload $module"
 
     done
 }

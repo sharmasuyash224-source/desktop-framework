@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-rofi -show power-menu
+exec "$HOME/.config/powermenu/scripts/power.sh"

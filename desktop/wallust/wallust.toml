@@ -1,0 +1,6 @@
+[templates]
+waybar = { template = 'waybar.css', target = '~/.config/waybar/colors-generated.css' }
+hyprlock = { template = 'hyprlock.conf', target = '~/.config/hyprlock/colors.conf' }
+swaync = { template = 'swaync.css', target = '~/.config/swaync/styles/colors.css' }
+rofi = { template = 'rofi.rasi', target = '~/.config/rofi/themes/colors.rasi' }
+powermenu = { template = 'rofi.rasi', target = '~/.config/powermenu/themes/colors.rasi' }

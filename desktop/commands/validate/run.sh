@@ -48,10 +48,10 @@ check_dir "$HOME/.config/desktop/commands" "Commands"
 check_dir "$HOME/.config/desktop/pipelines" "Pipelines"
 
 echo
-echo "== Theme Engine =="
+echo "== Color Templates =="
 
-check_dir "$HOME/.config/theme-engine" "Theme Engine"
-check_dir "$HOME/.config/theme-engine/generators" "Generators"
+check_file "$CONFIG_DIR/wallust/wallust.toml" "Wallust config"
+check_dir "$CONFIG_DIR/wallust/templates" "Templates"
 
 echo
 echo "== External Dependencies =="

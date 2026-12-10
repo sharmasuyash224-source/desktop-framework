@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
 
-CURRENT="$("$HOME/.config/desktop/modules/wallpaper/current.sh")"
+source "$HOME/.config/desktop/core/framework.sh"
 
-echo
-echo "Wallpaper Module"
-echo
-
-echo "Current : $(basename "$CURRENT")"
-
-echo
+CURRENT="$(cat "$STATE_FILE" 2>/dev/null || true)"
+if [[ -n "$CURRENT" ]]; then basename "$CURRENT"; else echo "none"; fi

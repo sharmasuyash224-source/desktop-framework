@@ -2,10 +2,6 @@
 
 source "$HOME/.config/desktop/core/framework.sh"
 
-desktop::require_directory "$HOME/Images/w"
-desktop::require_directory "$HOME/.config/desktop/pipelines/wallpaper"
-
-command -v wallust >/dev/null || log::error "wallust not installed"
-command -v hyprpaper >/dev/null || log::error "hyprpaper not installed"
-
+desktop::require_directory "$WALLPAPER_DIR"
+for cmd in hyprpaper wallust jq; do desktop::require_command "$cmd"; done
 log::success "Wallpaper module healthy"

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-BAT="/sys/class/power_supply/BAT0"
+BAT="$(compgen -G '/sys/class/power_supply/BAT*' | head -n1)"
+[[ -n "$BAT" ]] || { printf '{"text":"","class":"hidden"}\n'; exit 0; }
 
 capacity=$(<"$BAT/capacity")
 status=$(<"$BAT/status")

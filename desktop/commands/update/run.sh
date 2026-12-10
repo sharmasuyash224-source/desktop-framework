@@ -1,17 +1,11 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
-echo "Updating system..."
+case "${1:-}" in
+    --system) sudo pacman -Syu ;;
+    "") ;;
+    *) echo "Usage: desktop update [--system]"; exit 1 ;;
+esac
 
-sudo pacman -Syu
-
-echo
-echo "Updating desktop repository..."
-
-cd ~/.config/desktop
-
-git pull --ff-only
-
-echo
-echo "Done."
+git -C "$HOME/.config/desktop" pull --ff-only

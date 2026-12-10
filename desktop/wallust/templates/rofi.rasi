@@ -1,0 +1,8 @@
+* {
+    bg: {{background}};
+    fg: {{foreground}};
+    accent: {{color4}};
+    border: {{color8}};
+    selected: {{color4}};
+    urgent: {{color1}};
+}

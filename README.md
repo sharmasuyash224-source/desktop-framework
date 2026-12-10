@@ -13,7 +13,7 @@ Instead of managing independent configuration files and scripts, Desktop Framewo
 * Unified `desktop` CLI
 * Modular desktop architecture
 * Pipeline-driven wallpaper engine
-* Plugin-based theme engine
+* Wallust-based theming
 * Dynamic Wallust integration
 * Waybar module
 * Hyprlock module
@@ -28,13 +28,11 @@ Instead of managing independent configuration files and scripts, Desktop Framewo
 
 ## Project Status
 
-**Current Version:** `v1.0.0`
+**Current Version:** `v2.0.0`
 
 Status:
 
-* Stable
-* Feature Complete
-* Production Ready
+* Tested with simulated desktop tools; needs testing on real hardware
 
 ## Repository Structure
 
@@ -61,3 +59,14 @@ desktop-framework/
 ├── LICENSE
 └── CONTRIBUTING.md
 ```
+
+## Install
+
+```bash
+./install.sh --dry-run   # preview
+./install.sh
+desktop validate
+desktop session start
+```
+
+Settings live in `~/.config/desktop-framework/config.sh`. Run `./uninstall.sh` to restore your old configs.

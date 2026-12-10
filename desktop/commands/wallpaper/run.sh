@@ -2,51 +2,22 @@
 
 source "$HOME/.config/desktop/core/framework.sh"
 
-ACTION="${1:-help}"
-
-PIPELINE_DIR="$HOME/.config/desktop/pipelines/wallpaper"
-MODULE_DIR="$HOME/.config/desktop/modules/wallpaper"
-
-case "$ACTION" in
-
-random|next)
-
-    pipeline::run wallpaper
-
-    ;;
-
-current)
-
-    exec "$MODULE_DIR/current.sh"
-    ;;
-
-status)
-
-    exec "$MODULE_DIR/status.sh"
-    ;;
-
-doctor)
-
-    exec "$MODULE_DIR/doctor.sh"
-    ;;
-
-help|"")
-
-    echo
-    echo "Wallpaper Commands"
-    echo
-    echo "  desktop wallpaper random"
-    echo "  desktop wallpaper next"
-    echo "  desktop wallpaper current"
-    echo "  desktop wallpaper status"
-    echo "  desktop wallpaper doctor"
-    echo
-    ;;
-
-*)
-
-    log::error "Unknown wallpaper command: $ACTION"
-    exit 1
-    ;;
-
+case "${1:-help}" in
+    random|next) pipeline::run wallpaper ;;
+    set)
+        [[ -n "${2:-}" ]] || { log::error "Usage: desktop wallpaper set <file>"; exit 1; }
+        WALLPAPER_CHOICE="$(realpath "$2")" pipeline::run wallpaper
+        ;;
+    pick)
+        mapfile -t WALLS < <(wallpaper::list)
+        CHOICE="$(printf '%s\n' "${WALLS[@]#"$WALLPAPER_DIR"/}" | rofi -dmenu -i -p Wallpaper)" || exit 0
+        [[ -n "$CHOICE" ]] && WALLPAPER_CHOICE="$WALLPAPER_DIR/$CHOICE" pipeline::run wallpaper
+        ;;
+    auto)
+        (( WALLPAPER_INTERVAL > 0 )) || { log::error "Set WALLPAPER_INTERVAL in your config first."; exit 1; }
+        while sleep "$WALLPAPER_INTERVAL"; do "$0" next || true; done
+        ;;
+    current|status|doctor) exec "$CONFIG_DIR/modules/wallpaper/$1.sh" ;;
+    help) echo "Usage: desktop wallpaper random|next|set <file>|pick|auto|current|status|doctor" ;;
+    *) log::error "Unknown wallpaper command: $1"; exit 1 ;;
 esac

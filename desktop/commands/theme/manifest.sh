@@ -10,10 +10,10 @@ COMMAND_CATEGORY="theme"
 
 COMMAND_AUTHOR="Suyash"
 
-COMMAND_USAGE="desktop theme generate"
+COMMAND_USAGE="desktop theme"
 
 COMMAND_EXAMPLES=(
-    "desktop theme generate"
+    "desktop theme"
 )
 
 COMMAND_DEPENDENCIES=(

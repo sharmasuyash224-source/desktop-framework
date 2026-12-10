@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 
-wifi=$(nmcli -t -f ACTIVE,SSID,SIGNAL dev wifi | grep '^yes')
+source "$HOME/.config/waybar/scripts/lib.sh"
+
+wifi=$(nmcli -t -f ACTIVE,SIGNAL,SSID dev wifi | grep '^yes')
 
 if [[ -n "$wifi" ]]; then
-    IFS=':' read -r _ ssid signal <<< "$wifi"
+    IFS=':' read -r _ signal ssid <<< "$wifi"
+    ssid="${ssid//\\:/:}"
 
-    printf '{"text":"󰖩 %s%%","tooltip":"SSID: %s | Signal: %s%%"}\n' \
-        "$signal" "$ssid" "$signal"
+    json "󰖩 $signal%" "SSID: $ssid | Signal: $signal%"
     exit 0
 fi
 

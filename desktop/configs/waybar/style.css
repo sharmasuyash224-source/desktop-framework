@@ -1,4 +1,4 @@
-@import "/home/god/.config/theme-engine/generated/waybar-colors.css";
+@import url("colors-generated.css");
 
 @import url("modules/colors.css");
 

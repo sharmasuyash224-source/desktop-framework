@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+source "$HOME/.config/waybar/scripts/lib.sh"
+
 DEVICE="@DEFAULT_AUDIO_SINK@"
 
 volume_info=$(wpctl get-volume "$DEVICE")
@@ -35,14 +37,11 @@ else
     fi
 fi
 
-tooltip="$device_name\nVolume: ${volume}%"
+tooltip="$device_name"$'\n'"Volume: ${volume}%"
 
 if $muted; then
-    tooltip="$tooltip\nMuted"
+    tooltip+=$'\n'"Muted"
 fi
 
-printf '{"text":"%s %d%%","tooltip":"%s","class":"%s"}\n' \
-    "$icon" \
-    "$volume" \
-    "$tooltip" \
-    "$( $muted && echo muted || echo normal )"
+if $muted; then class=muted; else class=normal; fi
+json "$icon ${volume}%" "$tooltip" "$class"
